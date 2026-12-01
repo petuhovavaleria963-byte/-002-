@@ -3,794 +3,375 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a16">
-<title>Дело №001 — Исчезновение данных</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дело №001 — Детектив</title>
 <style>
-:root{
- --bg:#0b1410;
- --panel:#15251d;
- --panel2:#1d3327;
- --green:#9bd6a7;
- --mint:#d2f3d6;
- --gold:#e5c27b;
- --red:#dc837b;
- --text:#f1f5ef;
- --muted:#a9bcb0;
- --line:#365443;
-}
 *{box-sizing:border-box}
 body{
- margin:0;
- background:radial-gradient(ellipse at top,#294b37,#101a15 48%,#080e0b);
- color:var(--text);
- font:16px/1.5 system-ui,-apple-system,sans-serif;
- min-height:100vh;
+ margin:0;background:#0a120e;color:#edf5ed;
+ font:16px/1.5 system-ui,sans-serif;
+ background-image:radial-gradient(ellipse at top,#294633,#0a120e 65%);
 }
-button{font:inherit;cursor:pointer}
-.wrap{max-width:900px;margin:auto;padding:16px 14px 40px}
-header{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
- color:var(--green);font-size:12px;
- letter-spacing:2px;font-weight:bold;
- margin-bottom:15px;
-}
-.music{
- background:#1b3024;color:var(--mint);
- border:1px solid var(--line);
- border-radius:30px;padding:8px 13px;
- font-size:13px;
-}
-.progress{
- height:6px;background:#25382c;
- border-radius:20px;overflow:hidden;margin-bottom:20px;
-}
-.bar{
- height:100%;width:0%;
- background:linear-gradient(90deg,#76bb88,#e1d59a);
- transition:.4s;
+main{max-width:900px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;color:#a8d7ad;font-size:12px;letter-spacing:2px;margin-bottom:15px}
+button{cursor:pointer;font:inherit}
+button:disabled{opacity:.35;cursor:not-allowed}
+.music,.secondary{
+ background:#21392a;color:#d9f3dc;border:1px solid #496a50;
+ padding:10px 14px;border-radius:12px
 }
 .panel,.hero{
- background:linear-gradient(145deg,#1b3025,#111e17);
- border:1px solid var(--line);
- border-radius:20px;padding:23px;
- box-shadow:0 15px 40px #0005;
+ background:#17271d;border:1px solid #41604a;
+ border-radius:18px;padding:22px;margin-bottom:14px;
+ box-shadow:0 12px 30px #0005
 }
-.hero{text-align:center;padding:35px 22px}
-h1{
- color:var(--mint);font-size:clamp(34px,8vw,57px);
- line-height:1.05;margin:15px 0;
-}
-h2{color:var(--mint);font-size:27px;line-height:1.2}
-h3{color:var(--green)}
-p{color:#dbe7de}
-small,.muted{color:var(--muted)}
-.stamp{
- display:inline-block;border:1px solid var(--green);
- color:var(--green);padding:5px 13px;
- border-radius:6px;letter-spacing:2px;font-size:12px;
-}
+.hero{text-align:center;padding:35px 20px}
+h1{font-size:clamp(35px,8vw,60px);line-height:1.05;color:#d8f1dc}
+h2{color:#c6ebcd}
+h3{color:#a7d7ad}
+p{color:#d5e2d7}
+small,.muted{color:#a9b9ae}
 .btn{
- background:linear-gradient(#a7ddb0,#65a77a);
- color:#102016;border:0;border-radius:12px;
- padding:13px 20px;font-weight:850;
- min-height:48px;
- box-shadow:0 4px 0 #315b40;
+ background:linear-gradient(#b8e4bc,#72b783);
+ color:#102016;border:0;border-radius:11px;
+ padding:13px 18px;font-weight:850;margin:4px;
+ box-shadow:0 4px 0 #315b40
 }
-.btn:active{transform:translateY(2px)}
-.btn.dark{
- background:#20392b;color:var(--mint);
- border:1px solid var(--line);box-shadow:none;
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{
+ background:#101c14;border:1px solid #49634e;
+ border-radius:13px;padding:15px;color:white;text-align:left;
 }
-.btn.gold{background:var(--gold);color:#201b0e;box-shadow:none}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.person,.evidence{
- background:#0d1912;border:1px solid var(--line);
- padding:15px;border-radius:14px;
-}
-.person .emoji{font-size:35px}
-.person strong{display:block;color:var(--mint)}
-.kicker{
- color:var(--gold);font-size:12px;
- text-transform:uppercase;letter-spacing:2px;font-weight:bold;
-}
-.fact{
- background:#101e16;border-left:3px solid var(--gold);
- border-radius:0 12px 12px 0;padding:14px;margin:15px 0;
-}
-.visual{
- background:#0b1710;border:1px solid #34513e;
- border-radius:15px;padding:17px;text-align:center;margin:15px 0;
-}
-.nodes{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
-.node{
- background:#1c3a28;border:1px solid #78a984;
- padding:10px 12px;border-radius:9px;color:var(--mint);font-weight:bold;
-}
-.arrow{color:var(--gold);font-size:22px}
-.question{font-size:21px;font-weight:bold;margin:20px 0}
-.options{display:grid;gap:10px;margin:15px 0}
+.room{min-height:110px}
+.emoji{font-size:30px;display:block}
+.fact{background:#101b14;border-left:3px solid #dfc17d;padding:14px;margin:14px 0;border-radius:8px}
+.options{display:grid;gap:9px;margin:15px 0}
 .option{
- display:flex;gap:12px;align-items:center;
- background:#102017;border:1px solid #385542;
- color:white;padding:13px;border-radius:12px;
- text-align:left;width:100%;
+ background:#102017;border:1px solid #45614b;color:white;
+ border-radius:12px;padding:13px;text-align:left
 }
-.option:disabled{opacity:1}
-.option.correct{border-color:#86d99a;background:#1c3c28}
-.option.wrong{border-color:var(--red);background:#3a2421}
-.letter{
- background:#31513a;color:var(--mint);
- min-width:29px;height:29px;border-radius:8px;
- display:grid;place-items:center;font-weight:bold;
+.option.good{background:#1b3d28;border-color:#85d49a}
+.option.bad{background:#452522;border-color:#df8279}
+.feedback{background:#1c3b28;border:1px solid #79ae81;padding:14px;border-radius:12px;margin:12px 0}
+.feedback.bad{background:#402622;border-color:#d17b70}
+.diagram{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;background:#0c1710;padding:16px;border-radius:12px;margin:15px 0}
+.node{background:#284b32;border:1px solid #84ad88;padding:9px 12px;border-radius:8px;color:#e0f3e1}
+.progress{height:6px;background:#29392e;border-radius:20px;margin-bottom:15px}
+.fill{height:100%;background:#a5d9a8;width:0%;border-radius:20px}
+.matchgrid,.pieces,.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.match{
+ min-height:105px;background:#14251a;border:1px solid #56705a;
+ border-radius:12px;color:white;padding:10px;text-align:center
 }
-.feedback{
- padding:15px;background:#1d3b29;
- border:1px solid #669a70;border-radius:12px;margin:15px 0;
+.match .emoji{font-size:28px}
+.selected{border:2px solid #e8ca80!important}
+.done{background:#1d4029!important;border-color:#91d59b!important}
+.piece,.tile{
+ background:#294831;border:1px solid #78987c;
+ color:white;border-radius:10px;min-height:75px;
+ font-size:22px
 }
-.feedback.bad{background:#382421;border-color:#a66a60}
-.cards{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin:15px 0;
-}
-.match-card{
- background:#13251a;border:1px solid #47634b;
- color:white;border-radius:13px;padding:15px 10px;
- min-height:105px;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:5px;
- text-align:center;
-}
-.match-card .pic{font-size:30px}
-.match-card.selected{border:2px solid var(--gold);background:#3a3420}
-.match-card.matched{border:2px solid #7bc58a;background:#1d3a28}
-.match-card:disabled{opacity:1}
-.tilegrid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0;
-}
-.tile{
- min-height:100px;border-radius:12px;
- background:#20372a;border:1px solid #63816b;
- color:var(--mint);font-size:26px;
-}
-.tile span{display:block;font-size:12px}
-.tile.selected{border:2px solid var(--gold);background:#494025}
 .slot{
- border:1px dashed #7b9b80;border-radius:10px;
- min-height:54px;padding:10px;margin:6px;
- color:var(--muted);text-align:center;
+ border:1px dashed #829c85;border-radius:10px;
+ min-height:60px;padding:7px;text-align:center;
+ display:grid;place-items:center;color:#b8c9bc
 }
-.slot.filled{background:#25432d;color:var(--mint);border-style:solid}
-.meter{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:15px 2px}
-.hide{display:none!important}
+.slot.full{background:#25442d;border-style:solid}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:15px 0}
+.tile{aspect-ratio:1;font-size:26px}
+.tile.blank{background:#0b130e;border-style:dashed}
+.inventory{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#294731;border:1px solid #587b60;padding:6px 10px;border-radius:20px;font-size:12px}
+footer{display:flex;justify-content:space-between;color:#91a698;font-size:12px;margin:15px 0}
 @media(max-width:550px){
- .wrap{padding:12px 10px 30px}
- .panel,.hero{padding:18px 14px}
+ main{padding:10px}.panel{padding:15px}
  .grid{grid-template-columns:1fr}
- .person{display:flex;align-items:center;gap:12px}
- .cards{gap:7px}
- .match-card{padding:10px 6px;font-size:13px}
- .tile{min-height:82px}
+ .slots{gap:3px}
+ .slot{font-size:10px;min-height:55px}
 }
 </style>
 </head>
-
 <body>
-<div class="wrap">
-
+<main>
 <header>
- <span>◈ NIGHT ARCHIVE</span>
- <button class="music" id="musicBtn" onclick="toggleMusic()">♫ ВКЛЮЧИТЬ МУЗЫКУ</button>
+ <b>NIGHT ARCHIVE · CASE 001</b>
+ <button class="music" onclick="music()">♫ МУЗЫКА</button>
 </header>
-
-<div class="progress"><div class="bar" id="bar"></div></div>
-<main id="app"></main>
-
-<footer>
- <span>ДЕТЕКТИВНОЕ УПРАВЛЕНИЕ</span>
- <span id="counter">0 / 11 улик</span>
-</footer>
-
-</div>
+<div class="progress"><div class="fill" id="bar"></div></div>
+<div id="app"></div>
+<footer><span>ДЕТЕКТИВНОЕ УПРАВЛЕНИЕ</span><span id="stats">0 очков</span></footer>
+</main>
 
 <script>
-/* ==========================
-   МУЗЫКА — ОРИГИНАЛЬНЫЙ САУНД
-========================== */
-
-let audioCtx=null;
-let musicTimer=null;
-let musicOn=false;
-let noteIndex=0;
-
-const melody=[110,130.81,164.81,146.83,110,164.81,196,146.83];
-const bass=[55,65.41,49,58.27];
-
-function playNote(freq,duration,volume,type="sine"){
- if(!audioCtx)return;
- const osc=audioCtx.createOscillator();
- const gain=audioCtx.createGain();
- osc.type=type;
- osc.frequency.value=freq;
- gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
- gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+.1);
- gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+duration);
- osc.connect(gain);
- gain.connect(audioCtx.destination);
- osc.start();
- osc.stop(audioCtx.currentTime+duration+.1);
-}
-
-function musicStep(){
- const i=noteIndex%melody.length;
- playNote(melody[i],2,.035,"triangle");
- if(i%2===0)playNote(bass[(i/2)%4],2.7,.045,"sine");
- if(i===4)playNote(440,1.3,.012,"sine");
- noteIndex++;
-}
-
-async function toggleMusic(){
- if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==="suspended")await audioCtx.resume();
- musicOn=!musicOn;
- if(musicOn){
-  musicStep();
-  musicTimer=setInterval(musicStep,1400);
- }else{
-  clearInterval(musicTimer);
- }
- document.getElementById("musicBtn").textContent=
- musicOn?"♫ ВЫКЛЮЧИТЬ МУЗЫКУ":"♫ ВКЛЮЧИТЬ МУЗЫКУ";
-}
-
-/* ==========================
-   УЧЕБНЫЕ ТЕМЫ
-========================== */
-
-const chapters=[
-{
-title:"Зачем программе память?",
-room:"Кабинет владельца",
-story:"Серверная особняка мигает красным. На экране написано: «Недостаточно ресурсов». Нужно выяснить, зачем программе нужна память.",
-learn:"Память нужна программе для хранения данных и обеспечения её работы. В ней находятся данные, промежуточные результаты и информация, необходимая функциям.",
-visual:"<div class='nodes'><span class='node'>ПРОГРАММА</span><span class='arrow'>⇄</span><span class='node'>ПАМЯТЬ</span><span class='arrow'>⇄</span><span class='node'>ДАННЫЕ</span></div>",
-q:"Для чего программе нужна память?",
-opts:["Чтобы экран был ярче","Чтобы хранить данные и обеспечивать работу программы","Чтобы машина быстрее ехала"],
-a:1,
-why:"Память — рабочее пространство программы. Без неё программа не сможет хранить необходимые данные."
-},
-{
-title:"Четыре области памяти",
-room:"Кабинет владельца",
-story:"На столе лежит схема устройства программы. Четыре сектора подписаны разными названиями.",
-learn:"Кодовая память содержит исполняемые инструкции. Глобальные и статические данные хранят переменные соответствующего типа. Стек используется для вызовов функций и автоматических локальных данных. Динамическая память — для объектов, выделяемых во время выполнения.",
-visual:"<div class='nodes'><span class='node'>КОД</span><span class='node'>GLOBAL</span><span class='node'>STACK</span><span class='node'>HEAP</span></div>",
-q:"Где хранится исполняемый код?",
-opts:["В кодовой памяти","В стеке","В динамической памяти"],
-a:0,
-why:"Кодовая область содержит инструкции, которые выполняет процессор."
-},
-{
-title:"Переменные и время жизни",
-room:"Комната программиста",
-story:"Переменная появилась при запуске функции и исчезла после её завершения.",
-learn:"Глобальные и статические переменные существуют на протяжении работы программы. Автоматические локальные переменные обычно создаются при входе в блок или функцию и прекращают существование при выходе.",
-visual:"<div class='nodes'><span class='node'>ВХОД</span><span class='arrow'>→</span><span class='node'>ПЕРЕМЕННАЯ</span><span class='arrow'>→</span><span class='node'>ВЫХОД</span></div>",
-q:"Как называются такие локальные переменные?",
-opts:["Статические","Автоматические","Кодовые"],
-a:1,
-why:"Автоматическая локальная переменная существует в пределах выполнения блока или функции."
-},
-{
-title:"Динамическая память",
-room:"Комната программиста",
-story:"Архив получил объект неизвестного заранее размера. Программа запрашивает дополнительную память.",
-learn:"Динамическая память выделяется во время выполнения программы. После успешного выделения программа получает указатель на область памяти. Когда область больше не нужна, её следует освободить.",
-visual:"<div class='nodes'><span class='node'>ЗАПРОС</span><span class='arrow'>→</span><span class='node'>ВЫДЕЛЕНИЕ</span><span class='arrow'>→</span><span class='node'>УКАЗАТЕЛЬ</span></div>",
-q:"Что получает программа после успешного выделения памяти?",
-opts:["Указатель на область памяти","Готовый архив","Новый процессор"],
-a:0,
-why:"Указатель хранит адрес выделенной области памяти."
-},
-{
-title:"Динамические структуры",
-room:"Архив",
-story:"Количество записей постоянно меняется: одни добавляются, другие удаляются.",
-learn:"Динамические структуры данных позволяют изменять количество элементов во время выполнения программы. Их размер не обязательно задаётся заранее.",
-visual:"<div class='nodes'><span class='node'>ЗАПИСЬ 1</span><span class='arrow'>→</span><span class='node'>ЗАПИСЬ 2</span><span class='arrow'>→</span><span class='node'>+ НОВАЯ</span></div>",
-q:"Какое свойство характерно для динамической структуры?",
-opts:["Размер всегда фиксирован","Количество элементов может изменяться","Она хранит только картинки"],
-a:1,
-why:"Главное свойство — возможность добавлять и удалять элементы во время работы программы."
-},
-{
-title:"Узлы и связные списки",
-room:"Архив",
-story:"В архиве обнаружена цепочка цифровых записей. Каждая содержит данные и адрес следующей записи.",
-learn:"Связный список состоит из узлов. Узел хранит данные и ссылку или указатель на другой узел. В односвязном списке есть ссылка на следующий элемент.",
-visual:"<div class='nodes'><span class='node'>УЗЕЛ A</span><span class='arrow'>→</span><span class='node'>УЗЕЛ B</span><span class='arrow'>→</span><span class='node'>УЗЕЛ C</span></div>",
-q:"Как называется отдельный элемент связного списка?",
-opts:["Узел","Функция","Процессор"],
-a:0,
-why:"Узел — отдельный элемент списка, содержащий данные и ссылку на другой элемент."
-},
-{
-title:"HEAD, TAIL и NULL",
-room:"Серверная",
-story:"Последняя запись в цепочке никуда не ведёт. В её поле следующего элемента указано NULL.",
-learn:"HEAD указывает на начало списка. TAIL — на его конец, если такая ссылка предусмотрена. NULL означает отсутствие действительного адреса объекта.",
-visual:"<div class='nodes'><span class='node'>HEAD</span><span class='arrow'>→</span><span class='node'>УЗЕЛ 1</span><span class='arrow'>→</span><span class='node'>УЗЕЛ 2</span><span class='arrow'>→</span><span class='node'>NULL</span></div>",
-q:"Что означает NULL в поле next?",
-opts:["Начало списка","Отсутствие следующего узла","Номер последнего узла"],
-a:1,
-why:"NULL означает, что ссылка не указывает на следующий объект."
-},
-{
-title:"Односвязный и двусвязный списки",
-room:"Серверная",
-story:"Эксперт обнаружил структуру, в которой можно переходить как к предыдущей, так и к следующей записи.",
-learn:"Односвязный список содержит ссылки на следующие узлы. Двусвязный список содержит ссылки на предыдущий и следующий узлы.",
-visual:"<div class='nodes'><span class='node'>УЗЕЛ A</span><span class='arrow'>⇄</span><span class='node'>УЗЕЛ B</span><span class='arrow'>⇄</span><span class='node'>УЗЕЛ C</span></div>",
-q:"Какой это список?",
-opts:["Односвязный","Двусвязный","Стек"],
-a:1,
-why:"Двусвязный список позволяет двигаться в обе стороны."
-},
-{
-title:"Стек и LIFO",
-room:"Диспетчерская гаража",
-story:"В журнале команд последняя добавленная операция оказалась первой при извлечении.",
-learn:"Стек работает по принципу LIFO — Last In, First Out. Push добавляет элемент, pop извлекает верхний элемент, peek или top показывает верхний элемент.",
-visual:"<div class='nodes'><span class='node'>A</span><span class='arrow'>↓</span><span class='node'>B</span><span class='arrow'>↓</span><span class='node'>C</span></div><p>Первым извлекается C.</p>",
-q:"Какой принцип использует стек?",
-opts:["FIFO","LIFO","Случайный порядок"],
-a:1,
-why:"Последний добавленный элемент извлекается первым."
-},
-{
-title:"Очередь и FIFO",
-room:"Диспетчерская гаража",
-story:"Автомобили в гараже обслуживаются в порядке прибытия.",
-learn:"Очередь работает по принципу FIFO — First In, First Out. Enqueue добавляет элемент в конец, dequeue извлекает из начала.",
-visual:"<div class='nodes'><span class='node'>A</span><span class='arrow'>→</span><span class='node'>B</span><span class='arrow'>→</span><span class='node'>C</span></div><p>Первым извлекается A.</p>",
-q:"Какой принцип использует очередь?",
-opts:["LIFO","FIFO","Случайный порядок"],
-a:1,
-why:"Первым извлекается тот элемент, который был добавлен раньше остальных."
-},
-{
-title:"Стек против очереди",
-room:"Диспетчерская гаража",
-story:"Ты обнаружил две системы обработки данных. Одна снимает самый новый элемент, другая — самый старый.",
-learn:"Стек использует LIFO. Очередь использует FIFO. Важно понимать порядок добавления и извлечения элементов.",
-visual:"<div class='nodes'><span class='node'>СТЕК / LIFO</span><span class='node'>ОЧЕРЕДЬ / FIFO</span></div>",
-q:"Как правильно сопоставить структуры?",
-opts:["Стек — FIFO, очередь — LIFO","Стек — LIFO, очередь — FIFO","Обе — FIFO"],
-a:1,
-why:"Стек — последний вошёл, первый вышел. Очередь — первый вошёл, первый вышел."
-}
-];
-
-let index=0,score=0,solved=0,answered=false;
-const app=document.getElementById("app");
+const app=document.getElementById('app');
+let score=0,clues=[],selected=null,matched=[],list=[],tiles=[],sound=false,ctx,timer;
 
 function update(){
- document.getElementById("bar").style.width=(solved/chapters.length*100)+"%";
- document.getElementById("counter").textContent=solved+" / 11 улик";
+ document.getElementById('stats').textContent=score+' очков · '+clues.length+' улик';
+ document.getElementById('bar').style.width=Math.min(100,clues.length/15*100)+'%';
 }
-
-function home(){
+function clue(s){if(!clues.includes(s))clues.push(s);update()}
+function reward(n=10){score+=n;update()}
+function page(k,t,b){
+ app.innerHTML=`<section class="panel"><small>${k}</small><h2>${t}</h2>${b}</section>`;
+}
+function music(){
+ if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+ if(ctx.state==='suspended')ctx.resume();
+ sound=!sound;
+ if(sound){
+  let i=0,notes=[110,130,165,146,98,146,175,130];
+  function step(){
+   if(!sound)return;
+   let o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='triangle';o.frequency.value=notes[i++%notes.length];
+   g.gain.setValueAtTime(.0001,ctx.currentTime);
+   g.gain.exponentialRampToValueAtTime(.025,ctx.currentTime+.1);
+   g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1);
+   o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.1);
+  }
+  step();timer=setInterval(step,1200);
+ }else clearInterval(timer);
+ document.querySelector('.music').textContent=sound?'♫ ВЫКЛЮЧИТЬ':'♫ МУЗЫКА';
+}
+function intro(){
  app.innerHTML=`
  <section class="hero">
- <div class="stamp">СЕКРЕТНЫЙ АРХИВ</div>
- <p class="kicker">ДЕТЕКТИВНОЕ РАССЛЕДОВАНИЕ</p>
+ <div>🏛️ 🔎 🗝️</div>
+ <small>ЗАСЕКРЕЧЕННОЕ РАССЛЕДОВАНИЕ</small>
  <h1>ДЕЛО №001<br>ИСЧЕЗНОВЕНИЕ ДАННЫХ</h1>
  <p>Из цифрового архива миллионера исчезли секретные данные и коды от редких спортивных автомобилей.</p>
- <p>Тебе предстоит восстановить архив, изучить улики и найти виновника.</p>
+ <p>Тебе предстоит исследовать особняк, восстановить архив и вычислить преступника.</p>
  <div class="grid">
-  <div class="person"><div class="emoji">🗝️</div><strong>АРТУР</strong><small>Дворецкий · FIFO</small></div>
-  <div class="person"><div class="emoji">💻</div><strong>МАРК</strong><small>Программист · LIFO</small></div>
-  <div class="person"><div class="emoji">🚘</div><strong>ЛЕО</strong><small>Водитель · списки</small></div>
+  <div class="card"><span class="emoji">🗝️</span><b>АРТУР</b><small>Дворецкий</small></div>
+  <div class="card"><span class="emoji">💻</span><b>МАРК</b><small>Программист</small></div>
+  <div class="card"><span class="emoji">🚘</span><b>ЛЕО</b><small>Водитель</small></div>
  </div>
- <p class="muted">11 учебных улик · 3 головоломки · финальное дело</p>
- <div class="row"><button class="btn" onclick="start()">НАЧАТЬ РАССЛЕДОВАНИЕ →</button></div>
- </section>
- <section class="panel" style="margin-top:13px">
- <h3>Твои инструменты</h3>
- <p>🔍 Изучай улики</p>
- <p>🧩 Собирай схемы</p>
- <p>🃏 Сопоставляй карточки</p>
- <p>🔐 Открывай секретные данные</p>
- <p>🎵 Включай атмосферную музыку</p>
- </section>`;
+ <div class="row">
+ <button class="btn" onclick="hub()">НАЧАТЬ РАССЛЕДОВАНИЕ →</button>
+ <button class="secondary" onclick="guide()">ПРАВИЛА И ПРОХОЖДЕНИЕ</button>
+ </div></section>`;
  update();
 }
-
-function start(){
- index=0;score=0;solved=0;
- renderChapter();
-}
-
-function renderChapter(){
- answered=false;
- const c=chapters[index];
- app.innerHTML=`
- <section class="panel">
- <div class="kicker">УЛИКА ${index+1} / 11 · ${c.room}</div>
- <h2>${c.title}</h2>
- <p>${c.story}</p>
- <div class="fact"><strong>ДОСЬЕ ДЕТЕКТИВА</strong><br>${c.learn}</div>
- <div class="visual">${c.visual}</div>
- <div class="question">${c.q}</div>
- <div class="options">
- ${c.opts.map((o,i)=>`
- <button class="option" onclick="answer(${i})">
- <span class="letter">${String.fromCharCode(65+i)}</span>${o}
- </button>`).join("")}
+function hub(){
+ page('КАРТА ОСОБНЯКА','Выбери, куда отправиться',`
+ <p>Исследуй комнаты в любом порядке. В каждой находятся задания и секретные улики.</p>
+ <div class="grid">
+ ${[
+ ['🗄️','Кабинет','lesson(0)'],['💻','Комната программиста','lesson(1)'],
+ ['📦','Динамическая память','lesson(2)'],['🧩','Комната карточек','matchGame()'],
+ ['🔗','Серверная','listGame()'],['🧠','Комната указателей','lesson(3)'],
+ ['🚘','Диспетчерская','stackGame()'],['🔐','Секретный сейф','puzzleGame()'],
+ ['📜','Архив структур','lesson(4)'],['🕵️','Комната допросов','finalGame()']
+ ].map(x=>`<button class="card room" onclick="${x[2]}"><span class="emoji">${x[0]}</span><b>${x[1]}</b><small>Открыть локацию →</small></button>`).join('')}
  </div>
- <div id="feedback"></div>
- <div class="meter"><span>Счёт: ${score}</span><span>${index+1} / 11</span></div>
- </section>`;
- update();
+ <div class="fact"><b>ИНВЕНТАРЬ</b><div class="inventory">${clues.length?clues.map(x=>`<span class="tag">${x}</span>`).join(''):'Пока пусто. Найди первые улики!'}</div></div>
+ <div class="row"><button class="secondary" onclick="guide()">ЖУРНАЛ ПРОХОЖДЕНИЯ</button></div>
+ `);
 }
-
-function answer(n){
- if(answered)return;
- const c=chapters[index];
- const buttons=[...document.querySelectorAll(".option")];
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===c.a)b.classList.add("correct");
-  if(i===n&&n!==c.a)b.classList.add("wrong");
- });
- const f=document.getElementById("feedback");
- if(n===c.a){
-  answered=true;score+=10;solved++;
-  f.innerHTML=`
-  <div class="feedback">
-  <strong>✓ УЛИКА НАЙДЕНА!</strong>
-  ${c.why}
-  <div class="row"><button class="btn" onclick="next()">ДАЛЬШЕ →</button></div>
-  </div>`;
+const lessons=[
+['Управление памятью','Память необходима программе для хранения данных и обеспечения её работы. Управление памятью включает выделение, использование и освобождение памяти.','Зачем программе нужна память?',['Чтобы экран был ярче','Чтобы хранить данные и обеспечивать работу программы','Чтобы машина ехала быстрее'],1,'Память программы — это рабочее пространство, в котором находятся необходимые данные.'],
+['Модель памяти','Кодовая память содержит исполняемые инструкции. Глобальные и статические данные хранят соответствующие переменные. Стек используется для вызовов функций и автоматических локальных данных. Динамическая память используется для объектов, выделяемых во время выполнения.','Где размещается исполняемый код?',['Кодовая память','Стековая память','Динамическая память'],0,'Кодовая память содержит инструкции программы.'],
+['Динамическая память','Динамическая память выделяется во время выполнения программы. После успешного выделения программа получает указатель на область памяти. Ненужную память необходимо освобождать.','Что получает программа после успешного выделения памяти?',['Указатель на область памяти','Готовый список','Новый процессор'],0,'Указатель хранит адрес выделенной области памяти.'],
+['Указатели и NULL','Указатель хранит адрес области памяти или объекта. HEAD указывает на начало списка, TAIL — на конец. NULL обозначает отсутствие действительного адреса.','Что означает NULL в поле next последнего узла?',['Начало списка','Отсутствие следующего узла','Количество узлов'],1,'NULL означает, что следующего узла нет.'],
+['Динамические структуры','Динамические структуры данных позволяют изменять количество элементов во время выполнения программы.','Какое свойство характерно для динамической структуры?',['Размер всегда фиксирован','Количество элементов может изменяться','Она хранит только картинки'],1,'Количество элементов можно менять во время работы программы.'],
+['Узлы списков','Связный список состоит из узлов. Узел хранит данные и ссылку или указатель на другой узел.','Как называется отдельный элемент связного списка?',['Узел','Функция','Процессор'],0,'Узел — отдельный элемент списка.'],
+['Односвязный список','В односвязном списке каждый узел содержит ссылку на следующий узел.','Сколько ссылок на соседние узлы обычно содержит узел односвязного списка?',['Одну — на следующий','Две — на предыдущий и следующий','Ни одной'],0,'Односвязный список позволяет двигаться по цепочке вперёд.'],
+['Двусвязный список','В двусвязном списке узел содержит ссылки на предыдущий и следующий узлы.','Какой список позволяет двигаться в обе стороны?',['Односвязный','Двусвязный','Стек'],1,'Двусвязный список содержит две ссылки на соседей.'],
+['Стек и LIFO','Стек работает по принципу Last In, First Out. Push добавляет элемент, pop извлекает верхний элемент, peek или top показывает верхний элемент.','Какой принцип использует стек?',['FIFO','LIFO','Случайный'],1,'Последний добавленный элемент извлекается первым.'],
+['Очередь и FIFO','Очередь работает по принципу First In, First Out. Enqueue добавляет элемент в конец, dequeue извлекает из начала.','Какой принцип использует очередь?',['LIFO','FIFO','Случайный'],1,'Первый добавленный элемент извлекается первым.'],
+['Сравнение структур','Стек — LIFO. Очередь — FIFO.','Как правильно сопоставить структуры?',['Стек FIFO, очередь LIFO','Стек LIFO, очередь FIFO','Обе FIFO'],1,'Стек: последний вошёл — первый вышел. Очередь: первый вошёл — первый вышел.']
+];
+function lesson(i){
+ let x=lessons[i];
+ page('УЧЕБНАЯ УЛИКА '+(i+1)+' / 11',x[0],`
+ <div class="fact">${x[1]}</div>
+ <h3>Проверь, как ты понял материал</h3><b>${x[2]}</b>
+ <div class="options">${x[3].map((v,n)=>`<button class="option" onclick="answer(${i},${n})">${'ABC'[n]}. ${v}</button>`).join('')}</div>
+ <div id="fb"></div><div class="row"><button class="secondary" onclick="hub()">← Карта особняка</button></div>`);
+}
+function answer(i,n){
+ let x=lessons[i],buttons=[...document.querySelectorAll('.option')];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===x[4])b.classList.add('good');if(j===n&&n!==x[4])b.classList.add('bad')});
+ if(n===x[4]){
+  reward(10);clue('Улика: '+x[0]);
+  document.getElementById('fb').innerHTML=`<div class="feedback"><b>✓ Верно! +10 очков</b><p>${x[5]}</p><button class="btn" onclick="hub()">Забрать улику</button></div>`;
  }else{
-  f.innerHTML=`
-  <div class="feedback bad">
-  <strong>✕ Не совсем верно.</strong>
-  ${c.why}
-  <div class="row"><button class="btn dark" onclick="retry()">ПОПРОБОВАТЬ ЕЩЁ</button></div>
-  </div>`;
- }
- update();
-}
-
-function retry(){
- document.getElementById("feedback").innerHTML="";
- document.querySelectorAll(".option").forEach(b=>{
-  b.disabled=false;b.classList.remove("correct","wrong");
- });
-}
-
-function next(){
- if(index<chapters.length-1){
-  index++;renderChapter();
- }else{
-  matchingGame();
+  document.getElementById('fb').innerHTML=`<div class="feedback bad"><b>Пока неверно.</b><p>${x[5]}</p><button class="btn" onclick="lesson(${i})">Изучить и попробовать снова</button></div>`;
  }
 }
-
-/* ==========================
-   ИГРА 1. СОПОСТАВЛЕНИЕ
-========================== */
-
 const pairs=[
- {pic:"🧠",name:"ПАМЯТЬ",desc:"Место хранения данных программы"},
- {pic:"📍",name:"УКАЗАТЕЛЬ",desc:"Хранит адрес области памяти"},
- {pic:"🔗",name:"УЗЕЛ",desc:"Элемент связного списка"},
- {pic:"🏁",name:"NULL",desc:"Отсутствие следующего адреса"},
- {pic:"📚",name:"СТЕК",desc:"Структура с принципом LIFO"},
- {pic:"🚘",name:"ОЧЕРЕДЬ",desc:"Структура с принципом FIFO"}
+ ['🧠','ПАМЯТЬ','Хранит данные программы'],
+ ['📍','УКАЗАТЕЛЬ','Хранит адрес области памяти'],
+ ['🔗','УЗЕЛ','Элемент связного списка'],
+ ['🚫','NULL','Отсутствие следующего узла'],
+ ['📚','СТЕК','Работает по принципу LIFO'],
+ ['🚘','ОЧЕРЕДЬ','Работает по принципу FIFO']
 ];
-
-let selectedCard=null,matchedPairs=[];
-
-function matchingGame(){
- selectedCard=null;matchedPairs=[];
- const shuffled=[...pairs].sort(()=>Math.random()-.5);
- const left=shuffled.map((p,i)=>({id:i,pic:p.pic,name:p.name}));
- const right=shuffled.map((p,i)=>({id:i,desc:p.desc}));
- right.sort(()=>Math.random()-.5);
- const cards=[
-  ...left.map(p=>({side:"left",id:p.id,text:p.name,pic:p.pic})),
-  ...right.map(p=>({side:"right",id:p.id,text:p.desc,pic:"❔"}))
- ].sort(()=>Math.random()-.5);
- window.matchCards=cards;
- app.innerHTML=`
- <section class="panel">
- <div class="kicker">ГОЛОВОЛОМКА №1 · АРХИВ</div>
- <h2>Секретные карточки</h2>
- <p>Архив повреждён. Сопоставь каждое изображение с правильным определением.</p>
- <div class="fact">Нажми сначала на карточку с картинкой, а затем на соответствующее описание.</div>
- <div class="cards">
- ${cards.map((c,i)=>`
- <button class="match-card" id="card${i}" onclick="selectMatch(${i})">
- <span class="pic">${c.pic}</span>${c.text}
- </button>`).join("")}
- </div>
- <div id="matchFeedback"></div>
- <p class="muted">Совпадений: <span id="matchCount">0</span> / 6</p>
- </section>`;
+function matchGame(){
+ selected=null;matched=[];
+ let cards=[...pairs.map((p,i)=>({id:i,side:0,icon:p[0],text:p[1]})),...pairs.map((p,i)=>({id:i,side:1,icon:'❔',text:p[2]}))].sort(()=>Math.random()-.5);
+ window.mc=cards;
+ page('ГОЛОВОЛОМКА 01','Секретные карточки',`
+ <p>Найди соответствие между понятием и определением. Сначала нажми на карточку с картинкой, затем на её пару.</p>
+ <div class="matchgrid">${cards.map((c,i)=>`<button class="match" id="m${i}" onclick="pick(${i})"><span class="emoji">${c.icon}</span><b>${c.text}</b></button>`).join('')}</div>
+ <div id="mfb" class="muted">Найдено пар: 0 / 6</div>
+ <div class="row"><button class="secondary" onclick="hub()">Карта особняка</button></div>`);
 }
-
-function selectMatch(i){
- const c=window.matchCards[i];
- if(matchedPairs.includes(c.id))return;
- if(selectedCard===null){
-  if(c.side!=="left"){
-   document.getElementById("matchFeedback").innerHTML="<p class='muted'>Сначала выбери карточку с изображением.</p>";
-   return;
-  }
-  selectedCard=i;
-  document.getElementById("card"+i).classList.add("selected");
-  return;
+function pick(i){
+ let c=mc[i];if(matched.includes(c.id))return;
+ if(selected===null){
+  if(c.side!==0){document.getElementById('mfb').textContent='Сначала выбери карточку с понятием.';return}
+  selected=i;document.getElementById('m'+i).classList.add('selected');return;
  }
- const first=window.matchCards[selectedCard];
- if(c.side==="left"){
-  document.getElementById("card"+selectedCard).classList.remove("selected");
-  selectedCard=i;
-  document.getElementById("card"+i).classList.add("selected");
-  return;
+ if(c.side===0){
+  document.getElementById('m'+selected).classList.remove('selected');selected=i;document.getElementById('m'+i).classList.add('selected');return;
  }
- if(first.id===c.id){
-  matchedPairs.push(c.id);
-  document.getElementById("card"+selectedCard).classList.remove("selected");
-  document.getElementById("card"+selectedCard).classList.add("matched");
-  document.getElementById("card"+i).classList.add("matched");
-  document.getElementById("card"+selectedCard).disabled=true;
-  document.getElementById("card"+i).disabled=true;
-  document.getElementById("matchFeedback").innerHTML="<div class='feedback'>✓ Правильное совпадение!</div>";
-  document.getElementById("matchCount").textContent=matchedPairs.length;
+ if(mc[selected].id===c.id){
+  matched.push(c.id);[selected,i].forEach(k=>{document.getElementById('m'+k).classList.remove('selected');document.getElementById('m'+k).classList.add('done');document.getElementById('m'+k).disabled=true});
+  reward(5);document.getElementById('mfb').textContent='✓ Правильно! Найдено пар: '+matched.length+' / 6';
  }else{
-  document.getElementById("matchFeedback").innerHTML="<div class='feedback bad'>Не совпадает. Вспомни назначение понятия.</div>";
-  document.getElementById("card"+selectedCard).classList.remove("selected");
+  document.getElementById('mfb').textContent='Не совпадает. Вспомни назначение понятия.';
+  document.getElementById('m'+selected).classList.remove('selected');
  }
- selectedCard=null;
- if(matchedPairs.length===6){
-  document.getElementById("matchFeedback").innerHTML=
-  "<div class='feedback'><strong>✓ ВСЕ КАРТОЧКИ СОБРАНЫ!</strong>Ты восстановил словарь цифрового архива.<div class='row'><button class='btn' onclick='listGame()'>СЛЕДУЮЩАЯ ГОЛОВОЛОМКА →</button></div></div>";
- }
+ selected=null;
+ if(matched.length===6){clue('Словарь цифрового архива');document.getElementById('mfb').innerHTML='✓ Все карточки найдены! <button class="btn" onclick="hub()">Забрать улику</button>'}
 }
-
-/* ==========================
-   ИГРА 2. КОНСТРУКТОР СПИСКА
-========================== */
-
-let listOrder=[],listSelected=null;
-const listParts=[
- {id:"head",pic:"🚩",name:"HEAD",desc:"Начало списка"},
- {id:"one",pic:"📦",name:"Узел 1",desc:"Первый элемент"},
- {id:"two",pic:"📦",name:"Узел 2",desc:"Второй элемент"},
- {id:"three",pic:"📦",name:"Узел 3",desc:"Последний элемент"},
- {id:"null",pic:"🏁",name:"NULL",desc:"Следующего узла нет"}
-];
-
 function listGame(){
- listOrder=[];listSelected=null;
- const shuffled=[...listParts].sort(()=>Math.random()-.5);
- window.listShuffled=shuffled;
- app.innerHTML=`
- <section class="panel">
- <div class="kicker">ГОЛОВОЛОМКА №2 · СЕРВЕРНАЯ</div>
- <h2>Собери односвязный список</h2>
- <p>Система потеряла порядок элементов. Собери цепочку от начала до конца.</p>
- <div class="fact">Подсказка: HEAD указывает на первый узел, а NULL обозначает отсутствие следующего узла.</div>
- <p><strong>Детали конструктора:</strong></p>
- <div class="cards">
- ${shuffled.map((p,i)=>`
- <button class="match-card" id="part${i}" onclick="choosePart(${i})">
- <span class="pic">${p.pic}</span><b>${p.name}</b><small>${p.desc}</small>
- </button>`).join("")}
- </div>
- <h3>Твоя цепочка:</h3>
- <div id="slots">
- ${listParts.map((p,i)=>`<div class="slot" id="slot${i}">Позиция ${i+1}</div>`).join("")}
- </div>
- <div id="listFeedback"></div>
- <div class="row"><button class="btn dark" onclick="resetList()">СБРОСИТЬ</button></div>
- </section>`;
+ list=[];
+ let data=[['HEAD','🚩'],['Узел 1','📦'],['Узел 2','📦'],['Узел 3','📦'],['NULL','🏁']];
+ let parts=data.map((v,i)=>({v,i})).sort(()=>Math.random()-.5);
+ window.lp=parts;
+ page('ГОЛОВОЛОМКА 02','Конструктор связного списка',`
+ <p>Собери цепочку из пяти деталей. Нажимай на блоки в правильном порядке.</p>
+ <div class="fact">Подсказка: HEAD → первый узел → второй узел → третий узел → NULL.</div>
+ <div class="pieces">${parts.map((p,i)=>`<button class="piece" id="p${i}" onclick="addPart(${i})">${p.v[1]}<br><small>${p.v[0]}</small></button>`).join('')}</div>
+ <h3>Твоя цепочка</h3>
+ <div class="slots">${data.map((v,i)=>`<div class="slot" id="s${i}">Позиция ${i+1}</div>`).join('')}</div>
+ <div id="lfb"></div>
+ <div class="row"><button class="secondary" onclick="listGame()">Начать заново</button><button class="secondary" onclick="hub()">К карте</button></div>`);
 }
-
-function choosePart(i){
- const p=window.listShuffled[i];
- if(listOrder.includes(p.id))return;
- if(listOrder.length>=5)return;
- listOrder.push(p.id);
- document.getElementById("part"+i).disabled=true;
- document.getElementById("part"+i).classList.add("matched");
- const slot=document.getElementById("slot"+(listOrder.length-1));
- slot.textContent=p.pic+" "+p.name;
- slot.classList.add("filled");
- if(listOrder.length===5){
-  const correct=["head","one","two","three","null"];
-  const good=listOrder.every((v,i)=>v===correct[i]);
-  document.getElementById("listFeedback").innerHTML=good?
-  `<div class="feedback"><strong>✓ ЦЕПОЧКА ВОССТАНОВЛЕНА!</strong>Ты правильно собрал структуру связного списка.<div class="row"><button class="btn" onclick="puzzleGame()">К СЛЕДУЮЩЕЙ УЛИКЕ →</button></div></div>`:
-  `<div class="feedback bad"><strong>Цепочка нарушена!</strong>Проверь, что HEAD стоит первым, а NULL — последним.<div class="row"><button class="btn dark" onclick="resetList()">СОБРАТЬ ЕЩЁ РАЗ</button></div></div>`;
+function addPart(i){
+ let p=lp[i];if(list.some(v=>v.i===p.i))return;
+ let n=list.length;list.push(p);
+ document.getElementById('p'+i).disabled=true;
+ let s=document.getElementById('s'+n);s.textContent=p.v[1]+' '+p.v[0];s.classList.add('full');
+ if(list.length===5){
+  if(list.every((v,j)=>v.i===j)){
+   reward(25);clue('Восстановленная цепочка');
+   document.getElementById('lfb').innerHTML='<div class="feedback">✓ Отлично! Ты восстановил связный список. +25 очков. <button class="btn" onclick="hub()">Забрать улику</button></div>';
+  }else{
+   document.getElementById('lfb').innerHTML='<div class="feedback bad">Цепочка неправильная. Проверь положение HEAD и NULL.<button class="btn" onclick="listGame()">Попробовать ещё раз</button></div>';
+  }
  }
 }
-
-function resetList(){listGame()}
-
-/* ==========================
-   ИГРА 3. ПАЗЛ
-========================== */
-
-const puzzleCorrect=["🗝️","💻","📦","🔗","🚘","🔐"];
-let puzzleTiles=[],puzzleSelected=null;
-
 function puzzleGame(){
- puzzleTiles=[...puzzleCorrect].sort(()=>Math.random()-.5);
- puzzleSelected=null;
+ tiles=[1,2,3,4,5,6,7,8,0];
+ shuffle();
+ page('ГОЛОВОЛОМКА 03','Секретный пазл',`
+ <p>Восстанови последовательность чисел от 1 до 8. Перемещай соседние детали в пустую клетку.</p>
+ <div class="fact">Финальная схема должна выглядеть так: 1 2 3 / 4 5 6 / 7 8 [пусто].</div>
+ <div class="puzzle" id="pz"></div><p id="pfb">Перемещай соседние плитки.</p>
+ <div class="row"><button class="secondary" onclick="shuffle();drawPuzzle()">Перемешать</button><button class="secondary" onclick="hub()">К карте</button></div>`);
  drawPuzzle();
 }
-
+function shuffle(){
+ tiles=[1,2,3,4,5,6,7,8,0];
+ for(let k=0;k<60;k++){
+  let z=tiles.indexOf(0),opts=[z-3,z+3,...(z%3?[z-1]:[]),...(z%3<2?[z+1]:[])].filter(v=>v>=0&&v<9&&Math.abs(v%3-z%3)+Math.abs(Math.floor(v/3)-Math.floor(z/3))===1);
+  let t=opts[Math.floor(Math.random()*opts.length)];[tiles[z],tiles[t]]=[tiles[t],tiles[z]];
+ }
+}
 function drawPuzzle(){
- app.innerHTML=`
- <section class="panel">
- <div class="kicker">ГОЛОВОЛОМКА №3 · СЕКРЕТНЫЙ СЕЙФ</div>
- <h2>Восстанови картину расследования</h2>
- <p>Фрагменты секретной схемы перемешались. Расставь их в правильной последовательности.</p>
- <div class="fact">Правильный порядок: ключ от особняка → программист → данные → связь узлов → автомобиль → сейф.</div>
- <div class="tilegrid">
- ${puzzleTiles.map((t,i)=>`
- <button class="tile ${puzzleSelected===i?'selected':''}" onclick="tileClick(${i})">
- ${t}<span>ФРАГМЕНТ ${i+1}</span>
- </button>`).join("")}
- </div>
- <p class="muted">Чтобы поменять два фрагмента местами, нажми на них по очереди.</p>
- <div id="puzzleFeedback"></div>
- <div class="row">
- <button class="btn dark" onclick="puzzleGame()">ПЕРЕМЕШАТЬ</button>
- <button class="btn" onclick="checkPuzzle()">ПРОВЕРИТЬ ПАЗЛ</button>
- </div>
- </section>`;
+ document.getElementById('pz').innerHTML=tiles.map((v,i)=>`<button class="tile ${v===0?'blank':''}" onclick="moveTile(${i})">${v||''}</button>`).join('');
 }
-
-function tileClick(i){
- if(puzzleSelected===null){puzzleSelected=i;}
- else{
-  [puzzleTiles[puzzleSelected],puzzleTiles[i]]=
-  [puzzleTiles[i],puzzleTiles[puzzleSelected]];
-  puzzleSelected=null;
+function moveTile(i){
+ let z=tiles.indexOf(0);
+ if(Math.abs(i%3-z%3)+Math.abs(Math.floor(i/3)-Math.floor(z/3))!==1)return;
+ [tiles[i],tiles[z]]=[tiles[z],tiles[i]];drawPuzzle();
+ if(tiles.join(',')==='1,2,3,4,5,6,7,8,0'){
+  reward(25);clue('Код сейфа восстановлен');
+  document.getElementById('pfb').innerHTML='✓ Пазл собран! +25 очков. <button class="btn" onclick="hub()">Открыть сейф</button>';
  }
- drawPuzzle();
 }
-
-function checkPuzzle(){
- const good=puzzleTiles.every((v,i)=>v===puzzleCorrect[i]);
- document.getElementById("puzzleFeedback").innerHTML=good?
- `<div class="feedback"><strong>✓ ПАЗЛ СОБРАН!</strong>Секретная схема восстановлена. Последняя часть расследования открыта.<div class="row"><button class="btn" onclick="stackGame()">ПРОВЕРИТЬ СТЕК И ОЧЕРЕДЬ →</button></div></div>`:
- `<div class="feedback bad">Пока не получилось. Сверь порядок фрагментов с подсказкой и попробуй снова.</div>`;
-}
-
-/* ==========================
-   ИГРА 4. СТЕК И ОЧЕРЕДЬ
-========================== */
-
 function stackGame(){
- app.innerHTML=`
- <section class="panel">
- <div class="kicker">ГОЛОВОЛОМКА №4 · ДИСПЕТЧЕРСКАЯ</div>
- <h2>Две системы — два порядка</h2>
- <p>В серверной обнаружены две системы. Разложи элементы в правильной последовательности извлечения.</p>
- <div class="fact"><b>СТЕК LIFO</b><br>Последний добавленный извлекается первым.<br><br><b>ОЧЕРЕДЬ FIFO</b><br>Первый добавленный извлекается первым.</div>
- <h3>Система А — стек</h3>
- <p>Элементы добавляли в порядке A, затем B, затем C. В каком порядке они выйдут?</p>
- <div class="options" id="stackOptions">
- ${["A → B → C","C → B → A","B → A → C"].map((x,i)=>`<button class="option" onclick="checkOrder('stack',${i})">${x}</button>`).join("")}
- </div>
- <div id="stackFeedback"></div>
- <h3>Система Б — очередь</h3>
- <p>Элементы добавляли в порядке A, затем B, затем C. В каком порядке они выйдут?</p>
- <div class="options" id="queueOptions">
- ${["C → B → A","B → C → A","A → B → C"].map((x,i)=>`<button class="option" onclick="checkOrder('queue',${i})">${x}</button>`).join("")}
- </div>
- <div id="queueFeedback"></div>
- </section>`;
+ window.orders={a:false,b:false};
+ page('ГОЛОВОЛОМКА 04','Диспетчерская гаража',`
+ <p>В обе системы добавили элементы A, затем B, затем C. Определи порядок извлечения.</p>
+ <div class="fact"><b>СТЕК — LIFO:</b> последним добавили — первым извлекли.<br><br><b>ОЧЕРЕДЬ — FIFO:</b> первым добавили — первым извлекли.</div>
+ <div class="grid">
+ <div class="card"><h3>📚 Система А — стек</h3><p>Какой порядок извлечения?</p>
+ <div class="options">${['A → B → C','C → B → A','B → A → C'].map((v,i)=>`<button class="option" onclick="order('a',${i})">${v}</button>`).join('')}</div><div id="af"></div></div>
+ <div class="card"><h3>🚘 Система Б — очередь</h3><p>Какой порядок извлечения?</p>
+ <div class="options">${['C → B → A','B → C → A','A → B → C'].map((v,i)=>`<button class="option" onclick="order('b',${i})">${v}</button>`).join('')}</div><div id="bf"></div></div>
+ </div><div id="of"></div>
+ <div class="row"><button class="secondary" onclick="hub()">К карте</button></div>`);
 }
-
-let stackSolved=false,queueSolved=false;
-
-function checkOrder(type,n){
- const isStack=type==="stack";
- const good=isStack?n===1:n===2;
- const id=isStack?"stackFeedback":"queueFeedback";
- const box=document.getElementById(id);
+function order(t,n){
+ if(orders[t])return;
+ let good=t==='a'?n===1:n===2,el=t==='a'?'af':'bf';
  if(good){
-  if(isStack)stackSolved=true;else queueSolved=true;
-  box.innerHTML="<div class='feedback'>✓ Верно! Ты правильно определил порядок.</div>";
-  const opts=document.getElementById(isStack?"stackOptions":"queueOptions");
-  opts.querySelectorAll("button").forEach(b=>b.disabled=true);
+  orders[t]=true;reward(10);
+  document.getElementById(el).innerHTML='<div class="feedback">✓ Верно!</div>';
  }else{
-  box.innerHTML="<div class='feedback bad'>Неверно. Вспомни различие LIFO и FIFO.</div>";
+  document.getElementById(el).innerHTML='<div class="feedback bad">Неверно. Вспомни принцип FIFO или LIFO.</div>';
  }
- if(stackSolved&&queueSolved){
-  box.innerHTML+="<div class='feedback'><strong>✓ ОБЕ СИСТЕМЫ РАСШИФРОВАНЫ!</strong><div class='row'><button class='btn' onclick='finalCase()'>ОТКРЫТЬ ФИНАЛЬНОЕ ДЕЛО →</button></div></div>";
+ if(orders.a&&orders.b){
+  clue('Журнал команд сервера');
+  document.getElementById('of').innerHTML='<div class="feedback">✓ Обе системы расшифрованы! <button class="btn" onclick="hub()">Забрать улику</button></div>';
  }
 }
-
-/* ==========================
-   ФИНАЛЬНОЕ РАССЛЕДОВАНИЕ
-========================== */
-
-function finalCase(){
- app.innerHTML=`
- <section class="panel">
- <div class="stamp">ФИНАЛЬНОЕ РАССЛЕДОВАНИЕ</div>
- <h2>Кто похитил цифровой архив?</h2>
- <p>Все улики собраны. Осталось установить виновника.</p>
+function guide(){
+ page('ЖУРНАЛ ДЕТЕКТИВА','Прохождение игры',`
+ <h3>Маршрут расследования</h3>
+ <ol>
+ <li>Кабинет: ответь на вопросы об управлении памятью и модели памяти.</li>
+ <li>Комната программиста: изучи динамическую память.</li>
+ <li>Комната указателей: разберись с HEAD, TAIL и NULL.</li>
+ <li>Архив: изучи динамические структуры и узлы.</li>
+ <li>Комната карточек: найди шесть пар понятий и определений.</li>
+ <li>Серверная: собери цепочку HEAD → узлы → NULL.</li>
+ <li>Диспетчерская: для стека выбери C → B → A, для очереди A → B → C.</li>
+ <li>Сейф: собери числа по порядку, передвигая соседние плитки.</li>
+ <li>Комната допросов: выбери виновника.</li>
+ </ol>
+ <div class="fact"><b>Важно:</b> если ошибся, игра объяснит материал. Можно вернуться в комнату и повторить испытание.</div>
+ <button class="btn" onclick="hub()">Вернуться к игре</button>`);
+}
+function finalGame(){
+ page('ФИНАЛЬНОЕ РАССЛЕДОВАНИЕ','Кто украл архив?',`
+ <p>Все улики собраны. Теперь необходимо определить виновника.</p>
  <div class="fact">
- <b>УЛИКА №1</b><br>Преступник имел доступ к серверной.<br><br>
- <b>УЛИКА №2</b><br>Он работал с программным кодом.<br><br>
- <b>УЛИКА №3</b><br>В журнале обнаружены операции со стеком LIFO.
+ Улика 1: преступник имел доступ к серверной.<br>
+ Улика 2: он работал с программным кодом.<br>
+ Улика 3: в журнале обнаружены операции со стеком команд.
  </div>
  <div class="grid">
- <button class="person" onclick="accuse('Артур')"><div class="emoji">🗝️</div><strong>АРТУР</strong><small>Дворецкий</small></button>
- <button class="person" onclick="accuse('Марк')"><div class="emoji">💻</div><strong>МАРК</strong><small>Программист</small></button>
- <button class="person" onclick="accuse('Лео')"><div class="emoji">🚘</div><strong>ЛЕО</strong><small>Водитель</small></button>
- </div>
- <div id="finalFeedback"></div>
- </section>`;
- stackSolved=false;queueSolved=false;
+ <button class="card" onclick="accuse('Артур')"><span class="emoji">🗝️</span><b>АРТУР</b><small>Дворецкий</small></button>
+ <button class="card" onclick="accuse('Марк')"><span class="emoji">💻</span><b>МАРК</b><small>Программист</small></button>
+ <button class="card" onclick="accuse('Лео')"><span class="emoji">🚘</span><b>ЛЕО</b><small>Водитель</small></button>
+ </div><div id="finalfb"></div>
+ <button class="secondary" onclick="hub()">Вернуться к уликам</button>`);
 }
-
-function accuse(name){
- const f=document.getElementById("finalFeedback");
- if(name==="Марк"){
-  score+=20;
-  f.innerHTML=`
-  <div class="feedback">
-  <h2>✓ ДЕЛО РАСКРЫТО!</h2>
-  Виновник — Марк. Он имел доступ к серверной и работал с программой. Улики указывают на него.
-  <h2>ДЕЛО ЗАКРЫТО.</h2>
-  Архив восстановлен. Ты разобрался в устройстве памяти и динамических структур данных.
-  <p><b>Итоговый счёт: ${score} очков</b></p>
-  <div class="row"><button class="btn" onclick="certificate()">ПОЛУЧИТЬ ОТЧЁТ</button></div>
-  </div>`;
+function accuse(n){
+ if(n==='Марк'){
+  reward(50);
+  document.getElementById('finalfb').innerHTML=`<div class="feedback"><h2>✓ ДЕЛО РАСКРЫТО!</h2><p>Виновник — Марк. Он имел доступ к серверной и работал с программным кодом. Журнал команд и восстановленные структуры помогли раскрыть преступление.</p><h2>АРХИВ ВОССТАНОВЛЕН</h2><p>Ты не просто раскрыл преступление — ты разобрался в устройстве памяти и динамических структур данных.</p><b>Результат: ${score} очков.</b><div class="row"><button class="btn" onclick="certificate()">Получить отчёт</button></div></div>`;
  }else{
-  f.innerHTML=`
-  <div class="feedback bad">
-  Подозрение не подтвердилось. Вспомни, кто работал с кодом и серверной, а в деле фигурировал стек LIFO.
-  </div>`;
+  document.getElementById('finalfb').innerHTML=`<div class="feedback bad">Подозрение не подтвердилось. Проверь, кто работал с программным кодом и серверной.</div>`;
  }
 }
-
 function certificate(){
- app.innerHTML=`
- <section class="hero">
- <div class="stamp">АРХИВ ВОССТАНОВЛЕН</div>
- <h1>ДЕЛО<br>ЗАКРЫТО</h1>
- <p>Ты успешно завершил расследование!</p>
- <div class="fact" style="text-align:left">
- <b>ОТЧЁТ ДЕТЕКТИВА</b><br>
- Изучено 11 тем по информатике.<br>
- Собрано карточек: 6.<br>
- Восстановлен связный список.<br>
- Собран секретный пазл.<br>
- Разобраны стек и очередь.<br>
- Виновник: Марк.<br><br>
- <b>Итоговый счёт: ${score}</b>
- </div>
- <h3>«Отличная работа, детектив!»</h3>
- <div class="row">
- <button class="btn" onclick="home()">НАЧАТЬ ЗАНОВО</button>
- </div>
- </section>`;
+ page('ДЕЛО ЗАКРЫТО','Отчёт детектива',`
+ <div style="font-size:65px;text-align:center">🏆</div>
+ <h2 style="text-align:center">ПОЗДРАВЛЯЕМ!</h2>
+ <p>Цифровой архив восстановлен. Виновник найден.</p>
+ <div class="fact">Очки: ${score}<br>Улик найдено: ${clues.length}<br>Виновник: Марк</div>
+ <p>«Отличная работа, детектив!»</p>
+ <button class="btn" onclick="intro()">Начать заново</button>`);
 }
-
-home();
+intro();update();
 </script>
 </body>
 </html>
