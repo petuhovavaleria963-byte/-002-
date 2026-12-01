@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101b18">
+<title>Дело №001 — Исчезновение данных</title>
+<style>
+:root{--bg:#0c1412;--panel:#14231e;--panel2:#1a2d25;--line:#315244;--green:#9bd6a7;--mint:#c8f2d0;--gold:#e5c27b;--red:#e78d83;--muted:#a9bbb0;--white:#f2f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#294b3a 0,#111d18 45%,#09100e 100%);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:auto;padding:18px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.brand{color:var(--green);font-weight:800}
+.progressbox{height:6px;background:#23372d;border-radius:20px;overflow:hidden;margin:8px 0 20px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#7bbd8c,#d6e8a4);transition:width .3s}
+.hero,.panel{background:linear-gradient(145deg,rgba(26,45,37,.97),rgba(15,27,22,.97));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0005}
+.hero{text-align:center;padding:34px 24px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.04;margin:12px 0;color:var(--mint);letter-spacing:-.04em}
+h2{font-size:clamp(23px,5vw,32px);line-height:1.15;margin:6px 0 12px;color:var(--mint)}
+h3{margin:0 0 8px;color:var(--green)}
+p{margin:10px 0;color:#dce7df}
+.muted{color:var(--muted)}
+.lead{font-size:18px;max-width:650px;margin:12px auto 22px}
+.stamp{display:inline-block;border:1px solid #8bb89a;color:var(--green);padding:5px 12px;border-radius:7px;transform:rotate(-2deg);font-weight:800;letter-spacing:.12em;font-size:12px}
+.btn{border:1px solid #679477;background:linear-gradient(180deg,#8ec99b,#5d9b70);color:#0b1710;font-weight:800;padding:13px 20px;border-radius:12px;min-height:48px;box-shadow:0 5px 0 #315b40;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #315b40}
+.btn.secondary{background:#1b3027;color:var(--mint);box-shadow:none;border-color:#416b54}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border-color:#40584b}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.person{background:#0e1a15;border:1px solid #304a3b;border-radius:14px;padding:14px;text-align:left}
+.person .avatar{font-size:28px}
+.person b{display:block;color:var(--mint);margin:3px 0}
+.person small{color:var(--muted)}
+.chapter{display:flex;align-items:center;gap:12px;padding:12px;background:#0e1a15;border:1px solid #2e4839;border-radius:12px;margin:8px 0;text-align:left}
+.chapter .num{width:34px;height:34px;display:grid;place-items:center;background:#284535;color:var(--mint);border-radius:10px;font-weight:900;flex-shrink:0}
+.chapter.done{border-color:#6b9f79}
+.chapter.done .num{background:#6b9f79;color:#0b1710}
+.kicker{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.question{font-size:21px;font-weight:750;color:var(--white);line-height:1.3;margin:18px 0}
+.options{display:grid;gap:10px;margin:18px 0}
+.option{width:100%;text-align:left;padding:14px 16px;border:1px solid #3b5948;background:#102019;color:var(--white);border-radius:13px;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.option:hover{border-color:#9bd6a7;background:#1a3025}
+.option:disabled{cursor:default;opacity:1}
+.letter{width:28px;height:28px;border-radius:8px;background:#294637;color:var(--mint);display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.option.correct{border-color:#7fc792;background:#1d3b2b}
+.option.wrong{border-color:#d17d73;background:#3a2421}
+.feedback{border-radius:13px;padding:15px;margin:14px 0;background:#1d3026;border:1px solid #527b5d}
+.feedback.bad{background:#352522;border-color:#9c5e56}
+.feedback strong{display:block;margin-bottom:4px}
+.fact{border-left:3px solid var(--gold);background:#101d17;padding:12px 14px;border-radius:0 10px 10px 0;margin:14px 0;color:#dce7df}
+.visual{background:#0b1711;border:1px solid #355341;border-radius:14px;padding:15px;margin:14px 0;text-align:center}
+.nodes{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.node{border:1px solid #6b9f79;border-radius:9px;padding:9px 12px;background:#1b3526;color:var(--mint);font-weight:700}
+.arrow{color:var(--gold);font-size:20px}
+.code{font-family:ui-monospace,monospace;color:#d5e8a8;background:#0b130f;padding:2px 6px;border-radius:5px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 2px}
+.hide{display:none!important}
+.clue{color:var(--gold);font-size:13px}
+.score{color:var(--green);font-weight:800}
+input{font:inherit}
+.finalbox{text-align:center}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.suspectbtn{border:1px solid #42614e;background:#102019;color:var(--white);border-radius:13px;padding:15px 8px}
+.suspectbtn:disabled{opacity:.55}
+.suspectbtn.selected{border-color:var(--gold);background:#3a3220}
+@media(max-width:600px){
+.wrap{padding:12px 12px 28px}
+.hero,.panel{padding:20px 16px;border-radius:18px}
+.casegrid,.suspects{grid-template-columns:1fr}
+.person{display:flex;align-items:center;gap:12px}
+.person .avatar{font-size:25px}
+.person b{display:inline}
+.lead{font-size:16px}
+.top{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">◈ NIGHT ARCHIVE / DETECTIVE UNIT</span>
+    <span id="topStatus">ДЕЛО №001</span>
+  </div>
+  <div class="progressbox"><div class="progress" id="progress"></div></div>
+  <main id="app"></main>
+  <div class="footer">
+    <span id="footLeft">Учебное расследование</span>
+    <span id="footRight">0 / 11 улик</span>
+  </div>
+</div>
+
+<script>
+const chapters = [
+{
+title:"Зачем программе память?",
+room:"Кабинет владельца",
+story:"Серверная особняка мигает красным. На мониторе сообщение: «Недостаточно ресурсов». Владелец просит тебя выяснить, зачем программе вообще нужна память.",
+learn:"Память нужна программе, чтобы хранить данные и обеспечивать выполнение команд. В ней могут находиться сами данные, промежуточные результаты и информация, необходимая функциям во время работы.",
+visual:"<div class='nodes'><span class='node'>Программа</span><span class='arrow'>⇄</span><span class='node'>Память</span><span class='arrow'>⇄</span><span class='node'>Данные</span></div>",
+q:"Для чего программе нужна память?",
+opts:["Чтобы на экране было больше цветов","Чтобы хранить данные и обеспечивать работу программы","Чтобы автомобиль быстрее заводился"],
+a:1,
+why:"Память — рабочее пространство программы: в ней хранятся данные и сведения, необходимые для выполнения."
+},
+{
+title:"Четыре области памяти",
+room:"Кабинет владельца",
+story:"На столе лежит схема устройства программы. Четыре сектора подписаны разными названиями. Нужно найти место, где хранится исполняемый код.",
+learn:"Условно выделяют несколько областей: кодовую память для инструкций программы; область глобальных и статических данных; стек для вызовов функций и автоматических локальных данных; динамическую область (кучу) для объектов, память под которые запрашивается во время выполнения.",
+visual:"<div class='nodes'><span class='node'>Код</span><span class='node'>Глобальные / static</span><span class='node'>Стек</span><span class='node'>Динамическая память</span></div>",
+q:"В какой области размещается исполняемый код программы?",
+opts:["В кодовой памяти","В стековой памяти","В динамической памяти"],
+a:0,
+why:"Кодовая область содержит инструкции программы. Стек и динамическая память предназначены для других задач."
+},
+{
+title:"Переменные и время жизни",
+room:"Комната программиста",
+story:"В журнале запуска функции обнаружена переменная, которая появляется при входе в функцию и исчезает после выхода из неё.",
+learn:"Глобальные и статические переменные существуют на протяжении работы программы. Автоматические локальные переменные обычно создаются при входе в блок или функцию и прекращают существование при выходе. Часто для них используется стек.",
+visual:"<div class='nodes'><span class='node'>Вход в функцию</span><span class='arrow'>→</span><span class='node'>Локальная переменная</span><span class='arrow'>→</span><span class='node'>Выход</span></div>",
+q:"Как обычно называют локальные переменные, время жизни которых ограничено выполнением блока или функции?",
+opts:["Статические","Автоматические","Кодовые"],
+a:1,
+why:"Автоматическая локальная переменная создаётся при входе в блок и перестаёт существовать после выхода из него. Обычно она размещается в стеке."
+},
+{
+title:"Запрос дополнительной памяти",
+room:"Комната программиста",
+story:"В архив поступил новый объект неизвестного заранее размера. Программа запрашивает память прямо во время выполнения.",
+learn:"Динамическая память выделяется по запросу во время работы программы. После успешного выделения программа получает указатель (адрес), по которому можно обращаться к выделенной области. Когда память больше не нужна, её следует корректно освободить.",
+visual:"<div class='nodes'><span class='node'>Запрос</span><span class='arrow'>→</span><span class='node'>Выделение</span><span class='arrow'>→</span><span class='node'>Указатель</span></div>",
+q:"Что обычно получает программа после успешного выделения динамической памяти?",
+opts:["Указатель на выделенную область","Готовый список всех файлов","Автоматическое удаление программы"],
+a:0,
+why:"Указатель хранит адрес выделенной области. Через него программа может получить доступ к созданному объекту."
+},
+{
+title:"Структура, которая растёт",
+room:"Архив",
+story:"Количество записей в архиве меняется: новые добавляются, старые удаляются. Фиксированный размер здесь неудобен.",
+learn:"Динамическая структура данных может менять количество элементов во время выполнения программы. Элементы можно добавлять и удалять по мере необходимости. Это отличает её от структуры с заранее фиксированным размером.",
+visual:"<div class='nodes'><span class='node'>Запись 1</span><span class='arrow'>→</span><span class='node'>Запись 2</span><span class='arrow'>→</span><span class='node'>Новая запись +</span></div>",
+q:"Какое свойство характерно для динамической структуры данных?",
+opts:["Размер и число элементов всегда заданы заранее","Количество элементов может изменяться","Она хранит только изображения"],
+a:1,
+why:"Динамическая структура приспосабливается к изменению количества данных: элементы можно добавлять и удалять."
+},
+{
+title:"Узлы и связи",
+room:"Архив",
+story:"Ты находишь цепочку записей. Каждая запись содержит сведения об автомобиле и адрес следующей записи.",
+learn:"Связный список состоит из узлов. Узел хранит данные и одну или несколько ссылок (указателей) на другие узлы. В односвязном списке есть ссылка на следующий узел.",
+visual:"<div class='nodes'><span class='node'>Узел A<br><small>данные + ссылка</small></span><span class='arrow'>→</span><span class='node'>Узел B<br><small>данные + ссылка</small></span><span class='arrow'>→</span><span class='node'>Узел C</span></div>",
+q:"Как называется отдельный элемент связного списка?",
+opts:["Узел","Функция","Процессор"],
+a:0,
+why:"Узел — отдельный элемент списка. Он хранит данные и связь с другим элементом (или элементами)."
+},
+{
+title:"HEAD, TAIL и NULL",
+room:"Серверная",
+story:"Последняя запись в цепочке никуда не ведёт. В поле следующего элемента указано NULL. Рядом обнаружены обозначения HEAD и TAIL.",
+learn:"HEAD указывает на начало списка, TAIL — на его конец (если такая ссылка предусмотрена реализацией). NULL означает отсутствие действительного адреса; в последнем узле односвязного списка next часто равен NULL.",
+visual:"<div class='nodes'><span class='node'>HEAD</span><span class='arrow'>→</span><span class='node'>Узел 1</span><span class='arrow'>→</span><span class='node'>Узел 2</span><span class='arrow'>→</span><span class='node'>NULL</span></div>",
+q:"Что означает NULL в поле next последнего узла?",
+opts:["Начало списка","Конец списка как отдельный указатель","Отсутствие следующего узла"],
+a:2,
+why:"NULL означает, что ссылка не указывает на следующий узел. Это обычный способ обозначить конец односвязного списка."
+},
+{
+title:"Одно направление или два?",
+room:"Серверная",
+story:"Эксперт изучил найденную цепочку. Из каждого узла можно перейти и к следующему, и к предыдущему.",
+learn:"В односвязном списке каждый узел обычно хранит ссылку на следующий. В двусвязном — ссылки на предыдущий и следующий узлы. Поэтому по двусвязному списку можно двигаться в обе стороны.",
+visual:"<div class='nodes'><span class='node'>Узел A</span><span class='arrow'>⇄</span><span class='node'>Узел B</span><span class='arrow'>⇄</span><span class='node'>Узел C</span></div><p class='muted'>Двойные стрелки показывают связи в обе стороны</p>",
+q:"Как называется список, в котором узел связан с предыдущим и следующим?",
+opts:["Односвязный","Двусвязный","Стек"],
+a:1,
+why:"У двусвязного списка две ссылки: на предыдущий и следующий узлы. Поэтому обход возможен в обоих направлениях."
+},
+{
+title:"Стек: последний вошёл — первый вышел",
+room:"Диспетчерская гаража",
+story:"В журнале команд обнаружена стопка операций. Последняя добавленная команда выполнилась первой при извлечении.",
+learn:"Стек работает по принципу LIFO — Last In, First Out («последним пришёл — первым вышел»). Основные операции: push — добавить на вершину; pop — снять верхний элемент; peek/top — посмотреть верхний элемент.",
+visual:"<div class='nodes'><span class='node'>Сначала A</span><span class='arrow'>↓</span><span class='node'>Затем B</span><span class='arrow'>↓</span><span class='node'>Последним C</span></div><p class='muted'>Снимаем первым: C → B → A</p>",
+q:"Какой принцип использует стек?",
+opts:["FIFO","LIFO","Случайный порядок"],
+a:1,
+why:"Стек снимает первым тот элемент, который добавили последним. Представь стопку тарелок: верхнюю берут первой."
+},
+{
+title:"Очередь: первый вошёл — первый вышел",
+room:"Диспетчерская гаража",
+story:"Машины в гараже обслуживаются в порядке прибытия. Первая приехавшая машина первой отправляется на обслуживание.",
+learn:"Очередь работает по принципу FIFO — First In, First Out («первым пришёл — первым вышел»). Enqueue добавляет элемент в конец очереди, dequeue извлекает элемент из начала.",
+visual:"<div class='nodes'><span class='node'>Первым A</span><span class='arrow'>→</span><span class='node'>Затем B</span><span class='arrow'>→</span><span class='node'>Последним C</span></div><p class='muted'>Извлекаем первым: A → B → C</p>",
+q:"Какой принцип использует очередь?",
+opts:["FIFO","LIFO","Случайный порядок"],
+a:0,
+why:"Очередь обслуживает элементы в порядке поступления: кто пришёл первым, тот и выходит первым."
+},
+{
+title:"Главное различие",
+room:"Диспетчерская гаража",
+story:"Ты нашёл две системы обработки данных. Одна снимает самый новый элемент, другая — самый старый. Это последняя учебная улика перед финальным расследованием.",
+learn:"Стек = LIFO: последним добавили — первым извлекли. Очередь = FIFO: первым добавили — первым извлекли. Не путай порядок добавления и порядок извлечения.",
+visual:"<div class='nodes'><span class='node'>СТЕК<br>LIFO</span><span class='node'>ОЧЕРЕДЬ<br>FIFO</span></div>",
+q:"Как правильно сопоставить структуры и принципы?",
+opts:["Стек — FIFO, очередь — LIFO","Стек — LIFO, очередь — FIFO","Обе структуры работают по FIFO"],
+a:1,
+why:"Стек работает по LIFO, очередь — по FIFO. Это ключевое различие двух структур."
+}
+];
+
+let index=0, score=0, solved=[], attempts=0, answered=false, finalDone=false;
+const app=document.getElementById('app');
+
+function update(){
+document.getElementById('progress').style.width=((solved.length/chapters.length)*100)+'%';
+document.getElementById('footRight').textContent=solved.length+' / '+chapters.length+' улик';
+document.getElementById('topStatus').textContent=solved.length===chapters.length?'ФИНАЛЬНОЕ ДЕЛО':'ДЕЛО №001';
+}
+
+function start(){
+index=0;
+score=0;
+solved=[];
+attempts=0;
+finalDone=false;
+update();
+renderChapter();
+}
+
+function renderHome(){
+app.innerHTML=`<section class="hero">
+<div class="stamp">ЗАСЕКРЕЧЕНО • ДОСТУП ОТКРЫТ</div>
+<div class="eyebrow" style="margin-top:22px">Детективное расследование по информатике</div>
+<h1>ДЕЛО №001<br>ИСЧЕЗНОВЕНИЕ ДАННЫХ</h1>
+<p class="lead">Из закрытого цифрового архива роскошного особняка исчезли секретные данные и коды от коллекции редких спортивных автомобилей. Тебе предстоит восстановить работу архива и найти виновника.</p>
+<div class="casegrid">
+<div class="person"><div class="avatar">🗝️</div><div><b>Артур</b><small>Дворецкий. Любит порядок. FIFO.</small></div></div>
+<div class="person"><div class="avatar">💻</div><div><b>Марк</b><small>Программист. Работал с сервером. LIFO.</small></div></div>
+<div class="person"><div class="avatar">🚘</div><div><b>Лео</b><small>Водитель. Знает маршруты и списки.</small></div></div>
+</div>
+<p class="muted">7 локаций · 11 учебных улик · финальное расследование</p>
+<div class="row"><button class="btn" onclick="start()">НАЧАТЬ РАССЛЕДОВАНИЕ →</button></div>
+</section>
+<section class="panel" style="margin-top:14px">
+<h3>Правила дела</h3>
+<p>В каждой комнате сначала изучи короткую подсказку, затем ответь на вопрос. Если ошибёшься, получишь объяснение и сможешь попробовать снова. Прогресс сохраняется, пока открыта эта вкладка.</p>
+</section>`;
+update();
+}
+
+function renderChapter(){
+answered=false;
+const c=chapters[index];
+app.innerHTML=`<section class="panel">
+<div class="kicker">УЛИКА ${String(index+1).padStart(2,'0')} / 11 · ${c.room}</div>
+<h2>${c.title}</h2>
+<p>${c.story}</p>
+<div class="fact"><strong>ДОСЬЕ ДЕТЕКТИВА</strong><br>${c.learn}</div>
+<div class="visual">${c.visual}</div>
+<div class="question">${c.q}</div>
+<div class="options" id="options">
+${c.opts.map((o,i)=>`<button class="option" onclick="choose(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${o}</span></button>`).join('')}
+</div>
+<div id="feedback"></div>
+<div class="footer">
+<span class="clue">Подсказка: подумай, как это работает в жизни</span>
+<span class="score">Очки: ${score}</span>
+</div>
+</section>`;
+update();
+}
+
+function choose(n){
+if(answered)return;
+const c=chapters[index];
+const buttons=[...document.querySelectorAll('.option')];
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===c.a)b.classList.add('correct');
+if(i===n&&n!==c.a)b.classList.add('wrong');
+});
+const f=document.getElementById('feedback');
+if(n===c.a){
+answered=true;
+score+=10;
+solved.push(index);
+f.innerHTML=`<div class="feedback">
+<strong>✓ Верно! Улика найдена.</strong>
+${c.why}
+<div class="row"><button class="btn" onclick="next()">${index===chapters.length-1?'ПЕРЕЙТИ К ФИНАЛУ':'СЛЕДУЮЩАЯ ЛОКАЦИЯ →'}</button></div>
+</div>`;
+}else{
+attempts++;
+f.innerHTML=`<div class="feedback bad">
+<strong>✕ Пока неверно.</strong>
+${c.why}
+<p class="muted">Изучи объяснение ещё раз и попробуй снова. За ошибку очки не снимаются.</p>
+<div class="row"><button class="btn secondary" onclick="retry()">ПОПРОБОВАТЬ ЕЩЁ</button></div>
+</div>`;
+}
+update();
+}
+
+function retry(){
+const c=chapters[index];
+document.getElementById('feedback').innerHTML='';
+document.querySelectorAll('.option').forEach(b=>{
+b.disabled=false;
+b.classList.remove('correct','wrong');
+});
+}
+
+function next(){
+if(index<chapters.length-1){
+index++;
+renderChapter();
+}else{
+renderFinal();
+}
+}
+
+function renderFinal(){
+update();
+app.innerHTML=`<section class="panel finalbox">
+<div class="stamp">ПОСЛЕДНЯЯ СТАДИЯ</div>
+<div class="eyebrow" style="margin-top:18px">ФИНАЛЬНОЕ РАССЛЕДОВАНИЕ</div>
+<h2>Кто похитил архив?</h2>
+<p>Ты восстановил цепочки данных, разобрался с памятью программы и изучил журналы сервера. Теперь сопоставь улики и назови виновника.</p>
+<div class="fact" style="text-align:left">
+<strong>СОБРАННЫЕ УЛИКИ</strong><br>
+• Преступник имел доступ к серверной.<br>
+• Он работал с программным кодом и командами.<br>
+• В журнале обнаружен стек операций, где последняя команда извлекалась первой (LIFO).
+</div>
+<p class="question">Кто, по материалам дела, виновен в исчезновении архива?</p>
+<div class="suspects">
+<button class="suspectbtn" onclick="accuse('Артур')">🗝️<br><b>АРТУР</b><br><small>Дворецкий</small></button>
+<button class="suspectbtn" onclick="accuse('Марк')">💻<br><b>МАРК</b><br><small>Программист</small></button>
+<button class="suspectbtn" onclick="accuse('Лео')">🚘<br><b>ЛЕО</b><br><small>Водитель</small></button>
+</div>
+<div id="finalFeedback"></div>
+</section>`;
+}
+
+function accuse(name){
+const f=document.getElementById('finalFeedback');
+document.querySelectorAll('.suspectbtn').forEach(b=>b.disabled=true);
+if(name==='Марк'){
+score+=20;
+finalDone=true;
+f.innerHTML=`<div class="feedback">
+<strong>✓ ДЕЛО РАСКРЫТО!</strong>
+Виновник — Марк. Он имел доступ к серверной и работал с программой. Улика со стеком команд указывает на LIFO — принцип, который ты правильно распознал.
+<h2 style="margin-top:18px">ДЕЛО ЗАКРЫТО.</h2>
+<p>Архив восстановлен. Ты не просто раскрыл преступление — ты разобрался в устройстве памяти и динамических структур данных. Отличная работа, детектив!</p>
+<p class="score">Итог: ${score} очков из 130</p>
+<div class="row"><button class="btn" onclick="renderCertificate()">ПОЛУЧИТЬ ОТЧЁТ →</button></div>
+</div>`;
+}else{
+f.innerHTML=`<div class="feedback bad">
+<strong>Подозрение не подтвердилось.</strong>
+${name} не совпадает с ключевыми уликами. Вспомни: кто работал с кодом и серверной, а в деле фигурировал стек LIFO?
+<div class="row"><button class="btn secondary" onclick="renderFinal()">ПЕРЕСМОТРЕТЬ УЛИКИ</button></div>
+</div>`;
+}
+}
+
+function renderCertificate(){
+app.innerHTML=`<section class="hero">
+<div class="stamp">АРХИВ ВОССТАНОВЛЕН</div>
+<div class="eyebrow" style="margin-top:22px">ДЕТЕКТИВНОЕ УПРАВЛЕНИЕ · ОТЧЁТ</div>
+<h1>ДЕЛО<br>ЗАКРЫТО</h1>
+<p class="lead">Ты прошёл все ${chapters.length} учебных улик и раскрыл исчезновение цифрового архива.</p>
+<div class="fact" style="text-align:left">
+<strong>ИТОГИ РАССЛЕДОВАНИЯ</strong><br>
+Улик собрано: ${solved.length} из ${chapters.length}<br>
+Очки: ${score} / 130<br>
+Виновник: Марк<br>
+Изученные темы: управление памятью, области памяти, время жизни переменных, динамическое выделение, указатели, связные списки, стек и очередь.
+</div>
+<p class="muted">«Хороший детектив замечает детали. Отличный — понимает, как они связаны».</p>
+<div class="row">
+<button class="btn" onclick="start()">ПРОЙТИ ЕЩЁ РАЗ</button>
+<button class="btn secondary" onclick="window.print()">СОХРАНИТЬ ОТЧЁТ</button>
+</div>
+</section>`;
+}
+
+renderHome();
+</script>
+</body>
+</html>
